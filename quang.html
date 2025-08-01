@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gửi Em Yêu Ngày 1/8 ❤️</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Pacifico&display=swap');
+
+        body {
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(to bottom, #ffb3c1, #ffe0e9);
+            overflow: hidden;
+            font-family: 'Dancing Script', cursive;
+            color: #d81b60;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            transition: background 1s ease-in-out;
+        }
+
+        #startButton {
+            padding: 20px 40px;
+            font-size: 24px;
+            font-family: 'Pacifico', cursive;
+            background-color: #ff4d94;
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            z-index: 10;
+            box-shadow: 0 5px 20px rgba(255, 77, 148, 0.5);
+            animation: pulse 2s infinite ease-in-out;
+            transition: all 0.3s ease;
+        }
+
+        #startButton:hover {
+            background-color: #e60073;
+            transform: scale(1.05);
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .heart {
+            position: absolute;
+            width: 25px;
+            height: 25px;
+            background-color: #ff007f;
+            transform: rotate(45deg);
+            animation: floatUp 8s linear infinite;
+            opacity: 0;
+        }
+
+        .heart::before, .heart::after {
+            content: '';
+            position: absolute;
+            width: 25px;
+            height: 25px;
+            background-color: #ff007f;
+            border-radius: 50%;
+        }
+
+        .heart::before { top: -12.5px; left: 0; }
+        .heart::after { left: -12.5px; top: 0; }
+
+        @keyframes floatUp {
+            0% { bottom: -25px; opacity: 1; transform: rotate(45deg) scale(0.5); }
+            100% { bottom: 120%; opacity: 0; transform: rotate(45deg) scale(1.5); }
+        }
+
+        #noteBox {
+            display: none;
+            position: absolute;
+            width: 90%;
+            max-width: 600px;
+            box-sizing: border-box; /* Quan trọng để padding không làm tràn ra */
+            padding: 20px;
+            background-color: rgba(255, 255, 255, 0.95);
+            border-radius: 25px;
+            box-shadow: 0 10px 30px rgba(255, 105, 180, 0.5);
+            font-size: 18px; /* Tối ưu cho màn hình nhỏ */
+            line-height: 1.6;
+            text-align: center;
+            white-space: pre-wrap;
+            animation: expandAndFadeIn 1s ease-out forwards;
+        }
+
+        @keyframes expandAndFadeIn {
+            0% { opacity: 0; transform: scale(0.5); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+
+        .message-line {
+            opacity: 0;
+            animation: textFadeIn 1s forwards;
+            margin-bottom: 10px;
+        }
+        
+        @keyframes textFadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (min-width: 768px) {
+            #noteBox {
+                padding: 30px;
+                font-size: 22px;
+            }
+            .message-line {
+                font-size: 24px;
+            }
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script&family=Pacifico&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <button id="startButton">Bấm vào đây, tình yêu của anh!</button>
+    <div id="noteBox"></div>
+
+    <audio id="loveSong" src="https://cdn.pixabay.com/download/audio/2022/12/20/audio_c7683887ac.mp3?filename=love-120400.mp3" loop></audio>
+
+    <script>
+        const messages = [
+            "Gửi cô vợ xinh đẹp của anh,",
+            "Hôm nay, ngày mùng 1 tháng 8,",
+            "Là ngày quốc tế thiếu nhi. Nhưng đối với anh thì em vẫn mãi là em bé nhỏ xíu a muốn ôm trong lòng.",
+            "Cảm ơn em đã bước vào cuộc đời anh và lắng nghe anh thấu hiểu anh.",
+            "Mỗi ngày bên em là một ngày rực rỡ đầy màu sắc.",
+            "Chúc em yêu luôn rạng rỡ, hạnh phúc và bình an.",
+            "Mãi mãi ở bên anh chúc em bé của anh một ngày hạnh phúc.",
+            "Và một điều cuối cùng...",
+            "Anh yêu em hơn tất cả những gì anh có! ❤️"
+        ];
+
+        const noteBox = document.getElementById('noteBox');
+        const btn = document.getElementById('startButton');
+        const audio = document.getElementById('loveSong');
+
+        btn.onclick = () => {
+            btn.style.display = 'none';
+            noteBox.style.display = 'block';
+            audio.play();
+
+            // Hiển thị tin nhắn mà không có độ trễ ban đầu
+            messages.forEach((msg, index) => {
+                setTimeout(() => {
+                    const line = document.createElement('div');
+                    line.className = 'message-line';
+                    line.textContent = msg;
+                    noteBox.appendChild(line);
+                }, 1000 + (index * 1500)); // Bắt đầu sau 1s, mỗi dòng cách nhau 1.5s
+            });
+            
+            generateHearts();
+        };
+
+        function generateHearts() {
+            setInterval(() => {
+                const heart = document.createElement('div');
+                heart.className = 'heart';
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.animationDuration = (5 + Math.random() * 5) + 's';
+                document.body.appendChild(heart);
+                setTimeout(() => heart.remove(), 8000);
+            }, 250);
+        }
+    </script>
+
+</body>
+</html>
